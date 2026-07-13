@@ -541,18 +541,17 @@ function acGetSuggestions(field, query) {
   const q = query.toLowerCase();
   const seen = new Set();
   return permits
-    .map(p => {
+  .map(p => {
         // Safely convert whatever value exists to a string first
-        const val = p[field] !== undefined && p[field] !== null ? String(p[field]) : "";
-        return val.trim();
-    })
-    .filter(v => {
-        if (!v || seen.has(v)) return false;
-        seen.add(v);
-        return v.toLowerCase().includes(q);
-    })
-    .slice(0, 7);
-
+      const val = p[field] !== undefined && p[field] !== null ? String(p[field]) : "";
+      return val.trim();
+  })
+  .filter(v => {
+      if (!v || seen.has(v)) return false;
+      seen.add(v);
+      return v.toLowerCase().includes(q);
+  })
+  .slice(0, 7);
 }
 
 function acShow(field, inputId, listId) {
